@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <main className="container">
       <Confetti />
-      <h1>Em Construção</h1>
+      <h1>Home quebrada</h1>
       <p>
         Estamos nesse exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
