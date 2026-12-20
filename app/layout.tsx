@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Clone TabNews IA",
-  description: "Simple names list",
+  description: "TabNews em construção",
 };
 
 export default function RootLayout({
