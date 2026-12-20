@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import ReactConfetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+// Carrega a lib só no cliente e depois da hidratação, fora do bundle inicial.
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confetti() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  return mounted ? <ReactConfetti recycle={false} numberOfPieces={400} /> : null;
+  return <ReactConfetti recycle={false} numberOfPieces={400} />;
 }

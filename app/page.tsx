@@ -1,12 +1,13 @@
 import Confetti from "./confetti";
 
-export const dynamic = "force-dynamic";
+// Página estática regenerada a cada 60s (ISR): não bloqueia a requisição na API externa.
+export const revalidate = 60;
 
 async function getTotalContents() {
   try {
     const res = await fetch(
       "https://www.tabnews.com.br/api/v1/contents?per_page=1",
-      { cache: "no-store" },
+      { signal: AbortSignal.timeout(3000) },
     );
     const total = Number(res.headers.get("x-pagination-total-rows"));
     return Number.isFinite(total) && total > 0 ? total : null;
